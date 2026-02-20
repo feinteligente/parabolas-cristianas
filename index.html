@@ -1,0 +1,433 @@
+html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1.001 Parábolas Cristianas Ilustradas - Para Leer y Predicar</title>
+    <style>
+        :root {
+            --primary: #1a5276;
+            --primary-dark: #154360;
+            --secondary: #d4ac0d;
+            --accent: #922b21;
+            --success: #27ae60;
+            --light: #fdfbf7;
+            --light-gray: #f5f0e8;
+            --dark: #1c2833;
+            --text: #2c3e50;
+            --whatsapp: #25D366;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Georgia, serif; background: var(--light); color: var(--text); line-height: 1.6; }
+        h1, h2, h3, .btn { font-family: 'Segoe UI', Arial, sans-serif; }
+        
+        .header { background: white; padding: 1rem 2rem; box-shadow: 0 2px 10px rgba(0,0,0,0.08); position: fixed; width: 100%; top: 0; z-index: 1000; }
+        .header-content { max-width: 900px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .logo { display: flex; align-items: center; gap: 0.5rem; text-decoration: none; color: var(--primary-dark); font-weight: 700; font-size: 1.2rem; }
+        .logo-icon { width: 40px; height: 40px; background: linear-gradient(135deg, var(--secondary), #b7950b); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; }
+        .trust { font-size: 0.85rem; color: var(--text); }
+        
+        .hero { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: white; padding: 8rem 1.5rem 3rem; text-align: center; }
+        .hero-content { max-width: 700px; margin: 0 auto; }
+        .urgency { display: inline-block; background: var(--accent); color: white; padding: 0.5rem 1.2rem; border-radius: 50px; font-size: 0.9rem; font-weight: 600; margin-bottom: 1rem; }
+        .hero h1 { font-size: 2.2rem; margin-bottom: 1rem; line-height: 1.2; }
+        .hero h1 span { color: var(--secondary); }
+        .hero p { font-size: 1.1rem; opacity: 0.95; margin-bottom: 1.5rem; }
+        
+        .hero-audience { display: flex; justify-content: center; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+        .hero-badge { background: rgba(255,255,255,0.15); padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.85rem; }
+        
+        .pizza-box { background: linear-gradient(135deg, #e74c3c, #c0392b); padding: 1rem 1.5rem; border-radius: 12px; margin: 1.5rem auto; max-width: 500px; display: flex; align-items: center; justify-content: center; gap: 1rem; }
+        .pizza-box span { font-size: 2rem; }
+        .pizza-box strong { display: block; font-size: 1.1rem; }
+        .pizza-box small { opacity: 0.9; }
+        
+        .cta-btn { display: inline-block; background: linear-gradient(135deg, var(--secondary), #b7950b); color: var(--dark); padding: 1rem 2rem; border-radius: 50px; font-size: 1.1rem; font-weight: 700; text-decoration: none; box-shadow: 0 6px 20px rgba(212, 172, 13, 0.4); transition: transform 0.3s; }
+        .cta-btn:hover { transform: translateY(-3px); }
+        .cta-btn-whatsapp { background: var(--whatsapp) !important; color: white !important; box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4) !important; }
+        .cta-btn-whatsapp:hover { background: #1FB855 !important; transform: translateY(-3px) !important; }
+        .secondary-link { display: block; color: white; margin-top: 1rem; font-size: 0.9rem; opacity: 0.9; }
+        
+        .price-box { margin-top: 1.5rem; padding: 1rem 1.5rem; background: rgba(255,255,255,0.1); border-radius: 10px; display: inline-block; }
+        .price-original { text-decoration: line-through; opacity: 0.7; font-size: 1rem; }
+        .price-current { font-size: 2.5rem; font-weight: 800; color: var(--secondary); display: block; }
+        .price-savings { background: var(--success); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.85rem; font-weight: 600; }
+        
+        .section { padding: 3rem 1.5rem; max-width: 700px; margin: 0 auto; }
+        .section h2 { text-align: center; font-size: 1.6rem; color: var(--primary-dark); margin-bottom: 1.5rem; }
+        .section h2 span { color: var(--secondary); }
+        
+        .problems { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+        .problem { background: var(--light-gray); padding: 1rem 1.2rem; border-radius: 10px; border-left: 3px solid var(--accent); }
+        .problem h4 { color: var(--accent); font-size: 0.95rem; margin-bottom: 0.3rem; }
+        .problem p { font-size: 0.85rem; color: var(--text); }
+        
+        .solution-box { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; padding: 2rem; border-radius: 15px; text-align: center; }
+        .solution-box span { font-size: 4rem; display: block; margin-bottom: 1rem; }
+        .solution-box h3 { font-size: 1.4rem; margin-bottom: 0.75rem; }
+        .solution-box p { opacity: 0.9; font-size: 0.95rem; }
+        
+        .benefits { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; }
+        .benefit { display: flex; gap: 0.5rem; padding: 0.75rem; background: var(--light); border-radius: 8px; }
+        .benefit-icon { width: 35px; height: 35px; background: linear-gradient(135deg, var(--secondary), #b7950b); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 1rem; }
+        .benefit h4 { font-size: 0.9rem; color: var(--primary-dark); }
+        .benefit p { font-size: 0.8rem; color: var(--text); }
+        
+        .audience-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+        .audience-card { background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 3px 15px rgba(0,0,0,0.05); }
+        .audience-card.for { border-top: 3px solid var(--success); }
+        .audience-card.not { border-top: 3px solid var(--accent); }
+        .audience-card h3 { font-size: 1rem; margin-bottom: 0.75rem; }
+        .for h3 { color: var(--success); }
+        .not h3 { color: var(--accent); }
+        .audience-card ul { list-style: none; font-size: 0.9rem; }
+        .audience-card li { padding: 0.3rem 0; display: flex; align-items: center; gap: 0.5rem; }
+        .for li::before { content: '✓'; color: var(--success); font-weight: bold; }
+        .not li::before { content: '✗'; color: var(--accent); font-weight: bold; }
+        
+        .testimonials { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+        .testimonial { background: var(--light); padding: 1.25rem; border-radius: 12px; }
+        .stars { color: var(--secondary); margin-bottom: 0.5rem; }
+        .testimonial p { font-style: italic; font-size: 0.9rem; margin-bottom: 0.75rem; }
+        .testimonial strong { font-size: 0.85rem; color: var(--primary-dark); }
+        .testimonial span { font-size: 0.8rem; color: var(--text); }
+        
+        .includes { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; }
+        .include { background: rgba(255,255,255,0.1); padding: 1.25rem; border-radius: 10px; text-align: center; }
+        .include span { font-size: 2rem; display: block; margin-bottom: 0.5rem; }
+        .include h4 { font-size: 0.9rem; }
+        .include p { font-size: 0.8rem; opacity: 0.8; }
+        
+        .guarantee { background: white; text-align: center; padding: 2.5rem 1.5rem; }
+        .guarantee-icon { width: 70px; height: 70px; background: linear-gradient(135deg, var(--success), #1e8449); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 2rem; }
+        
+        .access { background: var(--light-gray); text-align: center; padding: 2rem 1.5rem; }
+        .access h3 { color: var(--primary-dark); margin-bottom: 0.5rem; }
+        .access p { font-size: 0.9rem; color: var(--text); margin-bottom: 1.5rem; }
+        .access-methods { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; }
+        .method { display: flex; align-items: center; gap: 0.5rem; }
+        .method span { font-size: 1.5rem; }
+        .method small { font-weight: 600; color: var(--primary-dark); }
+        
+        .faq-item { background: white; margin-bottom: 0.5rem; border-radius: 8px; overflow: hidden; }
+        .faq-question { padding: 0.9rem 1rem; cursor: pointer; display: flex; justify-content: space-between; font-weight: 600; color: var(--primary-dark); font-size: 0.95rem; }
+        .faq-answer { max-height: 0; overflow: hidden; background: var(--light-gray); transition: max-height 0.3s; }
+        .faq-answer-content { padding: 0.9rem 1rem; font-size: 0.9rem; color: var(--text); }
+        .faq-item.active .faq-answer { max-height: 200px; }
+        
+        .cta-section { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: white; text-align: center; padding: 3rem 1.5rem; }
+        .cta-section h2 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+        .cta-section p { opacity: 0.9; margin-bottom: 1.5rem; }
+        .cta-buttons { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; }
+        
+        .final-cta { background: linear-gradient(135deg, var(--accent) 0%, #7b241c 100%); color: white; text-align: center; padding: 3rem 1.5rem; }
+        .final-cta h2 { font-size: 1.6rem; margin-bottom: 0.5rem; }
+        .final-cta p { opacity: 0.9; margin-bottom: 1.5rem; }
+        
+        footer { background: var(--dark); color: white; text-align: center; padding: 1.5rem; font-size: 0.85rem; }
+        
+        .floating { position: fixed; bottom: 1rem; right: 1rem; z-index: 1000; display: none; }
+        .floating.active { display: block; }
+        
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 1.8rem; }
+            .audience-grid { grid-template-columns: 1fr; }
+            .header .trust { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <a href="#" class="logo">
+                <div class="logo-icon">✝</div>
+                1.001 Parábolas
+            </a>
+            <span class="trust">✓ +10.000 descargas</span>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="urgency">⚡ PRECIO LANZAMIENTO - ¡SOLO 7 DÍAS!</div>
+            <h1>1.001 Parábolas <span>Cristianas</span> Ilustradas</h1>
+            <p>Para leer, meditar y predicar. Historias que transforman tu fe y tu ministerio.</p>
+            
+            <div class="hero-audience">
+                <span class="hero-badge">📖 Para Lectores</span>
+                <span class="hero-badge">🎤 Para Predicadores</span>
+                <span class="hero-badge">👨‍👩‍👧‍👦 Para Familias</span>
+            </div>
+            
+            <div class="pizza-box">
+                <span>🍕</span>
+                <div>
+                    <strong>"Por menos de una pizza familiar..."</strong>
+                    <small>...transformá tu vida espiritual y tu ministerio</small>
+                </div>
+            </div>
+            
+            <a href="https://wa.me/5519996406344?text=Hola,%20me%20interesa%20comprar%20las%201.001%20Par%C3%A1bolas%20Cristianas" class="cta-btn cta-btn-whatsapp">
+                💬 COMPRAR POR WHATSAPP - $6.900
+            </a>
+            <a href="#beneficios" class="secondary-link">Ver beneficios ↓</a>
+            
+            <div class="price-box">
+                <span class="price-original">Valor: $14.900</span>
+                <span class="price-current">$6.900</span>
+                <span class="price-savings">¡Ahorrás $8.000!</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="problema">
+        <h2>¿Te <span>Identificás</span>?</h2>
+        <div class="problems">
+            <div class="problem">
+                <h4>😰 Las parábolas son confusas</h4>
+                <p>Leés la Biblia pero no entendés el significado profundo de las parábolas de Jesús.</p>
+            </div>
+            <div class="problem">
+                <h4>📚 No sabés cómo aplicar</h4>
+                <p>Leés la Palabra pero no sabés cómo vivirla en tu día a día.</p>
+            </div>
+            <div class="problem">
+                <h4>😴 Tu lectura es aburrida</h4>
+                <p>Sentís que tu tiempo devocional es rutinario y sin vida.</p>
+            </div>
+            <div class="problem">
+                <h4>🎤 Cuestás predicando</h4>
+                <p>Como predicador, te cuesta ilustrar tus sermones con claridad.</p>
+            </div>
+            <div class="problem">
+                <h4>🔄 Usás las mismas historias</h4>
+                <p>Como lector o predicador, necesitás contenido fresco y relevante.</p>
+            </div>
+            <div class="problem">
+                <h4>👨‍👩‍👧‍👦 Quieres compartir con tu familia</h4>
+                <p>Buscás formas de enseñar la Biblia a tus hijos de manera entretenida.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="solution-box">
+            <span>📖</span>
+            <h3>1.001 Parábolas Cristianas Ilustradas</h3>
+            <p>Tu herramienta completa para entender, meditar y compartir las parábolas de Jesús de manera clara y memorable.</p>
+        </div>
+    </section>
+
+    <section class="section" id="beneficios">
+        <h2>¿Qué <span>Ganás</span>?</h2>
+        <div class="benefits">
+            <div class="benefit">
+                <div class="benefit-icon">🧠</div>
+                <div><h4>Entendés las parábolas</h4><p>Explicaciones claras del significado</p></div>
+            </div>
+            <div class="benefit">
+                <div class="benefit-icon">⏰</div>
+                <div><h4>Devocionales profundos</h4><p>Lectura significativa diaria</p></div>
+            </div>
+            <div class="benefit">
+                <div class="benefit-icon">👨‍👩‍👧‍👦</div>
+                <div><h4>Para toda la familia</h4><p>Ideal para leer con hijos</p></div>
+            </div>
+            <div class="benefit">
+                <div class="benefit-icon">📢</div>
+                <div><h4>Predicaciones impactantes</h4><p>Ilustraciones poderosas</p></div>
+            </div>
+            <div class="benefit">
+                <div class="benefit-icon">💡</div>
+                <div><h4>Aplicación práctica</h4><p>Cómo vivir cada verdad</p></div>
+            </div>
+            <div class="benefit">
+                <div class="benefit-icon">📋</div>
+                <div><h4>Organizado por temas</h4><p>Fe, amor, perdón...</p></div>
+            </div>
+            <div class="benefit">
+                <div class="benefit-icon">💬</div>
+                <div><h4>Historias memorables</h4><p>Para compartir y recordar</p></div>
+            </div>
+            <div class="benefit">
+                <div class="benefit-icon">🌍</div>
+                <div><h4>Para cualquier contexto</h4><p>Lectura personal o iglesia</p></div>
+            </div>
+            <div class="benefit">
+                <div class="benefit-icon">✝</div>
+                <div><h4>100% bíblico</h4><p>Fiel a las Escrituras</p></div>
+            </div>
+            <div class="benefit">
+                <div class="benefit-icon">📈</div>
+                <div><h4>Crecimiento espiritual</h4><p>Fe más profunda</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: var(--primary-dark); color: white; max-width: 100%;">
+        <div style="max-width: 800px; margin: 0 auto;">
+            <h2 style="color: white;">¿Qué <span>Incluye</span>?</h2>
+            <div class="includes">
+                <div class="include"><span>📖</span><h4>1.001 Parábolas</h4><p>Con explicaciones</p></div>
+                <div class="include"><span>💬</span><h4>Aplicación práctica</h4><p>Para tu vida</p></div>
+                <div class="include"><span>📕</span><h4>Índice por temas</h4><p>Fe, esperanza...</p></div>
+                <div class="include"><span>📝</span><h4>50 Esquemas</h4><p>Para predicaciones</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>¿Para <span>Quién</span> Es?</h2>
+        <div class="audience-grid">
+            <div class="audience-card for">
+                <h3>✓ Este producto es para vos si:</h3>
+                <ul>
+                    <li>Querés entender las parábolas de Jesús</li>
+                    <li>Buscás devocionales profundos</li>
+                    <li>Sos pastor, líder o predicador</li>
+                    <li>Enseñas en escuela dominical o juventud</li>
+                    <li>Querés compartir la Biblia con tu familia</li>
+                    <li>Preparás retiros o conferencias</li>
+                </ul>
+            </div>
+            <div class="audience-card not">
+                <h3>✗ Este producto NO es para vos si:</h3>
+                <ul>
+                    <li>Buscás reemplazar leer la Biblia</li>
+                    <li>Querés contenido sin fundamento bíblico</li>
+                    <li>Preferís no invertir en tu crecimiento</li>
+                    <li>Esperás resultados sin ningún esfuerzo</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Lo Que <span>Dicen</span></h2>
+        <div class="testimonials">
+            <div class="testimonial">
+                <div class="stars">★★★★★</div>
+                <p>"Como lector devocional, transformó mi tiempo con Dios. Ahora entiendo las parábolas como nunca antes."</p>
+                <strong>Carlos M.</strong><br><span>Lector Cristiano - Buenos Aires</span>
+            </div>
+            <div class="testimonial">
+                <div class="stars">★★★★★</div>
+                <p>"Mis sermones cambiaron completamente. La gente me detiene para agradecer cómo les explico las parábolas."</p>
+                <strong>Roberto Pérez</strong><br><span>Pastor - Buenos Aires</span>
+            </div>
+            <div class="testimonial">
+                <div class="stars">★★★★★</div>
+                <p>"Ahora leemos las parábolas con mis hijos cada noche. Es hermoso ver cómo entienden y disfrutan la Biblia."</p>
+                <strong>María González</strong><br><span>Mamá - Córdoba</span>
+            </div>
+            <div class="testimonial">
+                <div class="stars">★★★★★</div>
+                <p>"El precio es increíble. Como líder de cell group, me ahorra horas de preparación cada semana."</p>
+                <strong>Juan Carlos M.</strong><br><span>Líder de Cell Group</span>
+            </div>
+            <div class="testimonial">
+                <div class="stars">★★★★★</div>
+                <p>"Usamos las parábolas en nuestras reuniones juveniles. Los jóvenes aman las historias y aprenden rápido."</p>
+                <strong>Ana López</strong><br><span>Líder de Juventud</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="guarantee">
+        <div class="guarantee-icon">🛡</div>
+        <h3>Garantía de Satisfacción</h3>
+        <p>30 días de garantía. Si no quedás satisfecho, te devolvemos el 100% sin preguntas.</p>
+    </section>
+
+    <section class="access">
+        <h3>¿Cómo Recibís Tu Producto?</h3>
+        <p>Tan pronto como completes el pago:</p>
+        <div class="access-methods">
+            <div class="method"><span>📧</span> <small>Email</small></div>
+            <div class="method"><span>📁</span> <small>Google Drive</small></div>
+            <div class="method"><span>📱</span> <small>WhatsApp</small></div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Preguntas <span>Frecuentes</span></h2>
+        <div class="faq-item">
+            <div class="faq-question"><span>¿Cuánto tardo en recibir acceso?</span><span>+</span></div>
+            <div class="faq-answer"><div class="faq-answer-content"><p>Inmediatamente después del pago, recibís email con las instrucciones.</p></div></div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question"><span>¿Puedo leerlo en mi celular?</span><span>+</span></div>
+            <div class="faq-answer"><div class="faq-answer-content"><p>¡Sí! Los PDFs funcionan en cualquier dispositivo: celular, tablet o computadora.</p></div></div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question"><span>¿Sirve para predicadores y lectores?</span><span>+</span></div>
+            <div class="faq-answer"><div class="faq-answer-content"><p>¡Sí! Tiene valor dual: para lectura personal/devocionales Y para predicaciones/enseñanzas.</p></div></div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question"><span>¿Puedo editar los PDFs?</span><span>+</span></div>
+            <div class="faq-answer"><div class="faq-answer-content"><p>¡Sí! Archivos PDF y DOCX, podés editarlos y personalizarlos.</p></div></div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question"><span>¿Y si no me gusta?</span><span>+</span></div>
+            <div class="faq-answer"><div class="faq-answer-content"><p>30 días de garantía. Te devolvemos el 100% sin preguntas.</p></div></div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question"><span>¿Qué métodos de pago?</span><span>+</span></div>
+            <div class="faq-answer"><div class="faq-answer-content"><p>Mercado Pago, tarjetas, transferencia o efectivo.</p></div></div>
+        </div>
+    </section>
+
+    <section class="cta-section" id="checkout">
+        <h2>Tu Inversión: $6.900</h2>
+        <p>Para transformar tu lectura devocional Y tu predicación</p>
+        <div class="cta-buttons">
+            <a href="https://wa.me/5519996406344?text=Hola,%20me%20interesa%20comprar%20las%201.001%20Par%C3%A1bolas%20Cristianas" class="cta-btn cta-btn-whatsapp" style="font-size: 1.2rem; padding: 1.1rem 2.5rem;">
+                💬 COMPRAR POR WHATSAPP
+            </a>
+            <p style="font-size: 0.85rem; opacity: 0.8;">⏰ Oferta de lanzamiento termina pronto</p>
+        </div>
+    </section>
+
+    <section class="final-cta">
+        <h2>Tu Fe Merece Más Profundidad</h2>
+        <p>Comenzá hoy a entender y vivir las parábolas como nunca antes.</p>
+        <a href="https://wa.me/5519996406344?text=Hola,%20me%20interesa%20comprar%20las%201.001%20Par%C3%A1bolas%20Cristianas" class="cta-btn cta-btn-whatsapp" style="background: white; color: var(--accent);">
+            ✨ OBTENER AHORA
+        </a>
+    </section>
+
+    <footer>
+        <p>©️ 2024 1.001 Parábolas Cristianas Ilustradas</p>
+    </footer>
+
+    <div class="floating">
+        <a href="https://wa.me/5519996406344?text=Hola,%20me%20interesa%20comprar%20las%201.001%20Par%C3%A1bolas%20Cristianas" class="cta-btn cta-btn-whatsapp" style="font-size: 0.9rem; padding: 0.8rem 1.5rem;">
+            💬 $6.900
+        </a>
+    </div>
+
+    <script>
+        document.querySelectorAll('.faq-question').forEach(q => {
+            q.addEventListener('click', () => {
+                const item = q.parentElement;
+                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+                item.classList.toggle('active');
+            });
+        });
+        window.addEventListener('scroll', () => {
+            document.querySelector('.floating').classList.toggle('active', window.scrollY > 300);
+        });
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', e => {
+                e.preventDefault();
+                const t = document.querySelector(a.getAttribute('href'));
+                if (t) t.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
+```
+
+---
